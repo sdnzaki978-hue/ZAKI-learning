@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="images/money.png">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0077;
+            --accent: #00d4ff;
+            --dark: #0a0e27;
+            --darker: #050814;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 119, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Grid Pattern */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glitch Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .glitch-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 120px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 80px rgba(0, 255, 136, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+            position: relative;
+            letter-spacing: 5px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .subtitle {
+            font-size: 32px;
+            color: var(--accent);
+            margin-top: 20px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Holographic Card */
+        .holo-card {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.8), rgba(5, 8, 20, 0.9));
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 30px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 60px rgba(0, 255, 136, 0.2),
+                inset 0 0 60px rgba(0, 255, 136, 0.05);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(0, 255, 136, 0.1) 50%,
+                transparent 70%
+            );
+            animation: holoScan 8s linear infinite;
+        }
+
+        @keyframes holoScan {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .content p {
+            font-size: 22px;
+            line-height: 2.5;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            text-align: justify;
+            font-weight: 300;
+            animation: fadeInUp 1s ease both;
+        }
+
+        .content p:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .content p:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 48px;
+            color: var(--primary);
+            margin: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 20px auto;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Cyber Qualities Grid */
+        .qualities {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .quality-box {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.1));
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 1s ease both;
+        }
+
+        .quality-box:nth-child(1) { animation-delay: 0.6s; }
+        .quality-box:nth-child(2) { animation-delay: 0.7s; }
+        .quality-box:nth-child(3) { animation-delay: 0.8s; }
+        .quality-box:nth-child(4) { animation-delay: 0.9s; }
+
+        .quality-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .quality-box:hover::before {
+            left: 100%;
+        }
+
+        .quality-box:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 
+                0 20px 60px rgba(0, 255, 136, 0.4),
+                inset 0 0 30px rgba(0, 255, 136, 0.2);
+            border-color: var(--accent);
+        }
+
+        .quality-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .quality-box:nth-child(1) .quality-icon { animation-delay: 0s; }
+        .quality-box:nth-child(2) .quality-icon { animation-delay: 0.5s; }
+        .quality-box:nth-child(3) .quality-icon { animation-delay: 1s; }
+        .quality-box:nth-child(4) .quality-icon { animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .quality-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Epic Quote */
+        .cyber-quote {
+            margin-top: 80px;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(255, 0, 119, 0.2), rgba(0, 212, 255, 0.2));
+            border: 2px solid var(--secondary);
+            border-radius: 25px;
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            font-style: italic;
+            font-weight: 700;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(255, 0, 119, 0.3);
+            animation: fadeInUp 1s ease 1s both;
+        }
+
+        .cyber-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            font-size: 180px;
+            color: rgba(255, 0, 119, 0.2);
+            font-family: serif;
+        }
+
+        /* Particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 20s linear infinite;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            h1 { font-size: 80px; }
+            .qualities { grid-template-columns: repeat(2, 1fr); }
+            .holo-card { padding: 40px 30px; }
+            .content p { font-size: 18px; }
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 50px; }
+            .subtitle { font-size: 20px; }
+            .qualities { grid-template-columns: 1fr; }
+            .section-title { font-size: 32px; }
+            .cyber-quote { font-size: 24px; padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 75%; animation-delay: 9s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 12s;"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="glitch-wrapper">
+                <h1>من نحن</h1>
+            </div>
+            <p class="subtitle">شاب جزائري طموح</p>
+        </div>
+
+        <div class="holo-card">
+            <div class="content">
+                <p>
+                    بسم الله الرحمن الرحيم، أنا شاب جزائري في الخامسة عشرة من العمر، أحمل في قلبي طموحاً كبيراً وإصراراً على تحقيق أحلامي بفضل الله وتوفيقه. 
+                    أؤمن بأن العمر ليس عائقاً أمام النجاح، وأن الإرادة القوية والعزيمة مع التوكل على الله هما مفتاح تحقيق الأهداف.
+                    أسعى دائماً لتطوير نفسي وتعلم كل ما هو جديد في عالم التكنولوجيا والبرمجة، مستعيناً بالله في كل خطوة أخطوها.
+                </p>
+                <p>
+                    أبدأ يومي بالدعاء والاستعانة بالله، وأؤمن بأن النجاح الحقيقي يأتي من رضا الله عز وجل. 
+                    أحب أن أتعلم وأطور من مهاراتي في البرمجة وتطوير المواقع، وأحلم بأن أصبح مطوراً ناجحاً يخدم مجتمعه ووطنه.
+                    أعمل بجد واجتهاد، وأضع ثقتي الكاملة في الله، فهو خير معين ونصير.
+                </p>
+                <p>
+                    رحلتي في عالم البرمجة بدأت منذ فترة قصيرة، لكنني مصمم على أن أصل إلى القمة بإذن الله. 
+                    أؤمن بأن الاستمرارية والصبر والمثابرة، مع التوكل على الله، هي الطريق نحو تحقيق الأحلام الكبيرة.
+                    كل يوم هو فرصة جديدة للتعلم والنمو، وأنا ممتن لله على كل نعمة وكل فرصة يمنحني إياها.
+                </p>
+
+                <h2 class="section-title">💪 صفاتي ومميزاتي</h2>
+
+                <div class="qualities">
+                    <div class="quality-box">
+                        <span class="quality-icon">🎯</span>
+                        <div class="quality-title">طموح</div>
+                    </div>
+                    <div class="quality-box">
+                        <span class="quality-icon">💡</span>
+                        <div class="quality-title">مبدع</div>
+                    </div>
+                    <div class="quality-box">
+                        <span class="quality-icon">📚</span>
+                        <div class="quality-title">محب للتعلم</div>
+                    </div>
+                    <div class="quality-box">
+                        <span class="quality-icon">⚡</span>
+                        <div class="quality-title">نشيط</div>
+                    </div>
+                </div>
+
+                <div class="cyber-quote">
+                    بالإيمان والتوكل على الله، والعزيمة والإصرار، نحقق المستحيل بإذن الله
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add more floating particles dynamically
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
